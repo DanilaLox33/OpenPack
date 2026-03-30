@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e594b01b3813634eb71adfc98b1bafa, type: 3}
+  m_Name: GameDataInstaller
+  m_EditorClassIdentifier: Assembly-CSharp::GameDataInstaller
+  _cardCatalog: {fileID: 11400000, guid: 463f93cefe24be447a2c7f5905f2e0fb, type: 2}
+  _packCatalog: {fileID: 11400000, guid: 303a7469b2fe4474c9324e752c9b4cd9, type: 2}

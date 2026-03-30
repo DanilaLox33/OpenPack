@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe160095b7d0d944ab295044a2b256e6, type: 3}
+  m_Name: PackData 4
+  m_EditorClassIdentifier: Assembly-CSharp::Project.CardSystem.PackData
+  ItemID: 4
+  PackName: 
+  PackDescription: 
+  Sprite: {fileID: 21300000, guid: a5a2fdf4fa69b114a82a43094a636a8c, type: 3}
+  _itemPackCount: 5
+  cardCatalog: {fileID: 11400000, guid: 463f93cefe24be447a2c7f5905f2e0fb, type: 2}

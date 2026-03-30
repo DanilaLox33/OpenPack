@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb23c8e64fb84c3ab42afeb9124e5206, type: 3}
+  m_Name: 32
+  m_EditorClassIdentifier: Assembly-CSharp::Project.CardSystem.CardData
+  ItemID: 32
+  CardName: Morning
+  CardDescription: A croissant and a cup of coffee.
+  Sprite: {fileID: 21300000, guid: f149d3492b2cc3f48806d8cb72d380a9, type: 3}
+  Rare: 0
