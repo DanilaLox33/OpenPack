@@ -30,6 +30,13 @@ namespace Project.CardSystem
             };
         }
 
+        protected virtual void ResetView()
+        {
+            _cardImage.sprite = null;
+            _cardName.text = string.Empty;
+            _cardRareImage.color = Color.white;
+        }
+
         public class Factory : PlaceholderFactory<CardData, CardView>
         {
         }

@@ -47,12 +47,18 @@ namespace Project.Shop
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            popup.OpenPopup(transform.position, itemDescriptionText);
+            if (popup != null)
+            {
+                popup.OpenPopup(transform.position, itemDescriptionText);
+            }
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            popup.ClosePopup();
+            if (popup != null)
+            {
+                popup.ClosePopup();
+            }
         }
 
         public class Factory : PlaceholderFactory<ShopItemData, ShopItem>

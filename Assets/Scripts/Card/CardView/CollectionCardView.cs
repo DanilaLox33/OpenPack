@@ -37,6 +37,11 @@ namespace Project.CardCollection
 
         public new class Pool : MonoMemoryPool<CollectionCardView>
         {
+            protected override void OnDespawned(CollectionCardView item)
+            {
+                item.ResetView();
+                base.OnDespawned(item);
+            }
         }
     }
 }

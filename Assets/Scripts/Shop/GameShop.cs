@@ -9,12 +9,13 @@ namespace Project.Shop
     public class ShopItemData
     {
         public Sprite Icon;
-        public string Name=string.Empty;
-        public string Description=string.Empty;
+        public string Name = string.Empty;
+        public string Description = string.Empty;
 
-        [Header("Item setting")] public ItemData ItemData;
+        [Header("Item setting")]
+        public ItemData ItemData;
 
-        public int cost;
+        public int cost = 0;
     }
 
     public class GameShop : MonoBehaviour
@@ -23,17 +24,38 @@ namespace Project.Shop
 
         [SerializeField] private List<ShopItemData> _items = new();
 
+        private List<ShopItem> _currentItems = new();
+
         private void Awake()
         {
-            CreateItem();
+            CreateItems();
         }
 
-        private void CreateItem()
+        private void CreateItems()
         {
             foreach (var item in _items)
             {
-               _factory.Create(item);
+                if (item.ItemData == null)
+                {
+                    continue;
+                }
+
+                var shopItem = _factory.Create(item);
+                _currentItems.Add(shopItem);
             }
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var item in _currentItems)
+            {
+                if (item == null)
+                {
+                    continue;
+                }
+                Destroy(item);
+            }
+            _currentItems.Clear();
         }
     }
 }

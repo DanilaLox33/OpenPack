@@ -13,6 +13,8 @@ namespace Project.PackSystem
         [SerializeField] private Image _cardBackImage;
         [SerializeField] private Image _cardMainPart;
         [SerializeField] private Image _blinkImage;
+
+        private Tween _flipTween;
         private bool _isCardSwap;
 
         public event Action<CardPackView> OnCardOpen;
@@ -40,10 +42,14 @@ namespace Project.PackSystem
 
         private void FlipCard()
         {
+            _flipTween?.Kill();
+
             var sequence = DOTween.Sequence();
 
             sequence.Append(transform.DORotate(new Vector3(0, 90, 0), 0.5f).OnComplete(SetCardFace));
             sequence.Append(transform.DORotate(new Vector3(0, 0, 0), 0.5f)).OnComplete(() => OnCardOpen?.Invoke(this));
+
+            _flipTween = sequence;
         }
 
         private void SetColor(CardRare rare)
@@ -63,6 +69,17 @@ namespace Project.PackSystem
                     _blinkImage.color = Color.orange;
                     break;
             }
+        }
+
+        protected override void ResetView()
+        {
+            base.ResetView();
+            _isCardSwap = false;
+            _blinkImage.enabled = false;
+            _blinkImage.color = Color.clear;
+            
+            _flipTween?.Kill();
+            transform.rotation = Quaternion.identity;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -90,6 +107,11 @@ namespace Project.PackSystem
 
         public new class Pool : MonoMemoryPool<CardPackView>
         {
+            protected override void OnDespawned(CardPackView item)
+            {
+                item.ResetView();
+                base.OnDespawned(item);
+            }
         }
     }
 }

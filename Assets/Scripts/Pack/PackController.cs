@@ -45,7 +45,6 @@ namespace Project.PackSystem
         {
             var data = _catalog.GetItem(id);
             var pack = _factory.Create(data);
-            pack.UpdateCount(count);
 
             _packs.Add(id, pack);
 
@@ -78,6 +77,10 @@ namespace Project.PackSystem
 
         public PackData GetCurrentPack()
         {
+            if (_currentPackID == -1)
+            {
+                return null;
+            }
             var data = _catalog.GetItem(_currentPackID);
             _inventory.TryRemoveItem(data);
             return data;
@@ -87,8 +90,8 @@ namespace Project.PackSystem
         {
             foreach (var pack in _packs.Values)
             {
-                pack.OnStartDrag += SetCurrentID;
-                pack.OnDragEnd += SetCurrentID;
+                pack.OnStartDrag -= SetCurrentID;
+                pack.OnDragEnd -= SetCurrentID;                
             }
 
             _catalogData.OnItemChange -= UpdateItem;

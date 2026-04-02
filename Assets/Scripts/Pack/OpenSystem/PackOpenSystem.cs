@@ -49,19 +49,20 @@ namespace Project.PackSystem
                 pack.transform.localPosition = Vector3.zero;
                 var data = _packController.GetCurrentPack();
 
-                GetCards(data);
+                OpenPack(data);
             }
         }
 
-        private async void GetCards(PackData data)
+        private async void OpenPack(PackData data)
         {
-            _packImage.color = new Color(0, 0, 0, 0);
+            _packImage.color = Color.clear;
+
             var cards = new List<CardPackView>();
 
             foreach (var item in data.GetCards())
             {
                 var card = _cardPool.Spawn();
-                SetCardMove(card);
+                StartCardMovement(card);
                 card.SetRayCastTarget(false);
                 card.SetData(item);
                 cards.Add(card);
@@ -75,7 +76,8 @@ namespace Project.PackSystem
             foreach (var card in cards) card.SetRayCastTarget(true);
         }
 
-        private void SetCardMove(CardPackView card)
+
+        private void StartCardMovement(CardPackView card)
         {
             card.transform.localPosition = Vector3.zero;
             _currentMove.CardMove(card.transform);
@@ -96,7 +98,7 @@ namespace Project.PackSystem
         {
             foreach (var despawn in _despawnObject) _cardPool.Despawn(despawn);
             
-            _packImage.color = new Color(1, 1, 1, 1);
+            _packImage.color = Color.wheat;
             _button.gameObject.SetActive(false);
             _despawnObject.Clear();
         }

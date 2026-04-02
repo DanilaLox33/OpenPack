@@ -42,6 +42,7 @@ namespace Project.Shop
         private void OnDisable()
         {
             _currentButton.onClick.RemoveListener(BuyItem);
+            _currency.OnCurrencyChange -= SetEnable;
         }
     }
 }
